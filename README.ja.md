@@ -1,0 +1,78 @@
+# GitHub Contribution Streak for Stream Deck
+
+[English](README.md)
+
+GitHubの本日のコントリビューション状況と連続コントリビューション日数をStream Deckに表示するmacOS用プラグインです。
+
+## 機能
+
+- 本日未達成：黄色のGitHubアイコン
+- 本日達成：緑色で連続日数を表示
+- API取得失敗：グレーのERR表示
+- 自動更新：初期値60分（5、15、30、60、120、360分から選択）
+- ボタン押下で即時更新
+- 日付変更時およびスリープ復帰検知時にも更新
+
+## 動作環境
+
+- macOS 13以上
+- Stream Deck 7.1以上（7.6.1でボタン表示・手動更新を確認）
+- GitHub CLI
+
+## インストール手順
+
+### 1. GitHub CLIの認証確認
+
+```bash
+gh auth status --hostname github.com
+```
+
+未インストール・未認証の場合：
+
+```bash
+brew install gh
+gh auth login
+```
+
+### 2. プラグインの取得・配置
+
+```bash
+git clone https://github.com/yowatanabe/streamdeck-github-streak.git
+cd streamdeck-github-streak
+```
+
+Stream Deckアプリをメニューから完全に終了してください。ウィンドウを閉じるだけでは不十分です。
+
+```bash
+mkdir -p "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins"
+cp -R com.local.github-streak.sdPlugin \
+  "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
+```
+
+### 3. Stream Deckを起動
+
+Stream Deckを起動し、アクション一覧の **GitHub Streak > Contribution Streak** を任意のボタンにドラッグ＆ドロップします。
+
+### 4. 更新間隔の設定
+
+配置したボタンを選択して更新間隔を指定します。初期値は60分です。ボタンを押すと即時更新します。
+
+## 実装と注意事項
+
+Stream DeckのWebSocket APIと内蔵Node.js 24、GitHub CLI経由のGraphQL APIを使用します。npm依存パッケージやトークンの直接保存は不要です。GitHub CLIの現在のgithub.com認証アカウントを使用します。
+
+本日の日付は日本時間（Asia/Tokyo）で判定しますが、GitHub側の集計日付と深夜付近でずれる可能性があります。プライベートリポジトリの集計は認証権限やGitHub側の公開・集計条件に依存し、反映が遅れることがあります。
+
+180日単位で過去のデータを取得し、未達成日またはアカウント作成日まで遡るため、連続日数は1年に制限されません。
+
+実機でボタン表示と手動更新を確認済みです。自動更新、日付変更時の表示、実際の連続日数との厳密な一致は未確認です。
+
+## トラブルシューティング
+
+- アクションが表示されない：アプリを完全に終了して再起動し、配置先とバージョンを確認します。
+- ERRが表示される：GitHub CLIの認証状態とネットワーク接続を確認します。
+- ログ：`~/Library/Logs/ElgatoStreamDeck/StreamDeck.log`（バージョンによって異なる場合があります）
+
+## アンインストール
+
+Stream Deckを完全終了し、Pluginsディレクトリ内の `com.local.github-streak.sdPlugin` を削除してから再起動します。
