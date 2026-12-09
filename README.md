@@ -34,12 +34,29 @@ gh auth login
 gh auth status --hostname github.com
 ```
 
-Clone this repository:
+### Download the plugin
+
+Choose either of the following methods.
+
+**Option 1: Download ZIP**
+
+1. On the [repository page](https://github.com/yowatanabe/streamdeck-github-streak), select **Code > Download ZIP**.
+2. Extract the ZIP file and open the extracted folder in Terminal. For example, if extracted to Downloads:
+
+```bash
+cd ~/Downloads/streamdeck-github-streak-main
+```
+
+**Option 2: Git Clone**
 
 ```bash
 git clone https://github.com/yowatanabe/streamdeck-github-streak.git
 cd streamdeck-github-streak
 ```
+
+### Install the plugin
+
+The following steps are the same for both methods. Run the commands from the folder containing `com.local.github-streak.sdPlugin`.
 
 Completely quit Stream Deck using its menu (closing the window is not enough). Copy the plugin directory:
 

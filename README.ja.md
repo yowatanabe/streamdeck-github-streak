@@ -40,12 +40,29 @@ brew install gh
 gh auth login
 ```
 
-### 2. プラグインの取得・配置
+### 2. プラグインの取得
+
+以下のいずれかの方法で取得してください。
+
+**方法1：Download ZIP**
+
+1. [リポジトリのページ](https://github.com/yowatanabe/streamdeck-github-streak) で **Code > Download ZIP** を選択します。
+2. ZIPファイルを解凍し、ターミナルで解凍先のフォルダに移動します。Downloadsに解凍した場合の例：
+
+```bash
+cd ~/Downloads/streamdeck-github-streak-main
+```
+
+**方法2：Git Clone**
 
 ```bash
 git clone https://github.com/yowatanabe/streamdeck-github-streak.git
 cd streamdeck-github-streak
 ```
+
+### 3. プラグインの配置
+
+以降の手順はどちらの取得方法でも共通です。`com.local.github-streak.sdPlugin` があるフォルダでコマンドを実行してください。
 
 Stream Deckアプリをメニューから完全に終了してください。ウィンドウを閉じるだけでは不十分です。
 
@@ -55,11 +72,11 @@ cp -R com.local.github-streak.sdPlugin \
   "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
 ```
 
-### 3. Stream Deckを起動
+### 4. Stream Deckを起動
 
 Stream Deckを起動し、アクション一覧の **GitHub Streak > Contribution Streak** を任意のボタンにドラッグ＆ドロップします。
 
-### 4. 更新間隔の設定
+### 5. 更新間隔の設定
 
 配置したボタンを選択して更新間隔を指定します。初期値は60分です。ボタンを押すと即時更新します。
 
