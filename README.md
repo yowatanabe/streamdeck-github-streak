@@ -4,9 +4,17 @@
 
 A macOS Stream Deck plugin showing today's GitHub contribution status and consecutive contribution days.
 
-- Yellow: no contribution today.
-- Green: current streak, including today.
-- Gray ERR: API or authentication error.
+## Button states
+
+| Pending | Achieved | Error |
+| :---: | :---: | :---: |
+| ![Yellow GitHub icon](docs/images/pending.svg) | ![Green streak: 1282 days](docs/images/achieved.svg) | ![Gray ERR API icon](docs/images/error.svg) |
+| No contribution today | Current streak, including today | API or authentication error |
+
+The displayed streak (1282 days) is an example.
+
+## Features
+
 - Automatic refresh every 60 minutes by default; configurable to 5, 15, 30, 60, 120 or 360 minutes.
 - Press the key to refresh immediately.
 
