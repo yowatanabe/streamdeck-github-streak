@@ -1,8 +1,8 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
-  "UUID": "com.local.github-streak",
+  "UUID": "io.github.yowatanabe.github-streak",
   "Name": "GitHub Contribution Streak",
-  "Author": "Local Developer",
+  "Author": "yowatanabe",
   "Description": "Displays today's GitHub contribution status and current streak.",
   "Version": "1.0.0.0",
   "SDKVersion": 2,
@@ -24,7 +24,7 @@
   },
   "Actions": [
     {
-      "UUID": "com.local.github-streak.status",
+      "UUID": "io.github.yowatanabe.github-streak.status",
       "Name": "Contribution Streak",
       "Icon": "imgs/plugin",
       "Tooltip": "Press to refresh GitHub contributions",
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "UUID": "com.local.github-streak.today",
+      "UUID": "io.github.yowatanabe.github-streak.today",
       "Name": "Today's Contributions",
       "Icon": "imgs/plugin",
       "Tooltip": "Displays today's GitHub contribution count. Press to refresh.",

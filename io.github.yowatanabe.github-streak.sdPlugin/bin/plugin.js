@@ -68,7 +68,7 @@ function main(){
  let activeBatch=null;
  const send=(event,context,payload)=>{if(ws.readyState===1)ws.send(JSON.stringify({event,context,payload}));};
  const interval=s=>{const n=Number(s?.interval);return [5,15,30,60,120,360].includes(n)?n:60;};
- const modeFor=uuid=>uuid==='com.local.github-streak.today'?'today':'streak';
+ const modeFor=uuid=>uuid==='io.github.yowatanabe.github-streak.today'?'today':'streak';
  function getBatch(){
    const d=today();
    if(!activeBatch||activeBatch.date!==d){

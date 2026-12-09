@@ -65,17 +65,21 @@ cd streamdeck-github-streak
 
 ### Install the plugin
 
-The following steps are the same for both methods. Run the commands from the folder containing `com.local.github-streak.sdPlugin`.
+The following steps are the same for both methods. Run the commands from the folder containing `io.github.yowatanabe.github-streak.sdPlugin`.
 
 Completely quit Stream Deck using its menu (closing the window is not enough). Copy the plugin directory:
 
 ```bash
 mkdir -p "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins"
-cp -R com.local.github-streak.sdPlugin \
+cp -R io.github.yowatanabe.github-streak.sdPlugin \
   "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
 ```
 
-Restart Stream Deck, then drag **GitHub Streak > Contribution Streak** or **GitHub Streak > Today's Contributions** onto a key. Both actions can be used simultaneously. Select each key to change its refresh interval. Press a key for an immediate refresh. To update an existing installation, completely quit Stream Deck and repeat the copy command; existing streak keys keep their action ID.
+Restart Stream Deck, then drag **GitHub Streak > Contribution Streak** or **GitHub Streak > Today's Contributions** onto a key. Both actions can be used simultaneously. Select each key to change its refresh interval. Press a key for an immediate refresh. To update an existing installation, completely quit Stream Deck and repeat the copy command; keys using the new UUID keep their action ID.
+
+### Migration from the development version
+
+If you previously installed `com.local.github-streak.sdPlugin`, quit Stream Deck, remove that old plugin folder from the Plugins directory, install the new plugin, restart Stream Deck, and reassign both actions. The UUID changed before the first official release, so old keys and settings are not migrated automatically.
 
 ## Implementation and limitations
 
@@ -91,7 +95,7 @@ Concurrent refreshes share calendar requests. Today's count does not depend on h
 
 ## Uninstall
 
-Quit Stream Deck, remove the installed `com.local.github-streak.sdPlugin` directory from the Plugins folder, then restart Stream Deck.
+Quit Stream Deck, remove the installed `io.github.yowatanabe.github-streak.sdPlugin` directory from the Plugins folder, then restart Stream Deck.
 
 ## Development and releases
 

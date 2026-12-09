@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node --check com.local.github-streak.sdPlugin/bin/plugin.js
+      - run: node --check io.github.yowatanabe.github-streak.sdPlugin/bin/plugin.js
       - run: node --test tests/*.test.js
   package:
     needs: test
@@ -37,14 +37,14 @@ jobs:
       - name: Install official packaging CLI
         run: npm install -g @elgato/cli@latest
       - name: Validate plugin
-        run: streamdeck validate com.local.github-streak.sdPlugin --no-update-check
+        run: streamdeck validate io.github.yowatanabe.github-streak.sdPlugin --no-update-check
       - name: Build installer
         run: |
           mkdir -p dist
-          streamdeck pack com.local.github-streak.sdPlugin --output dist --no-update-check
-          test -f dist/com.local.github-streak.streamDeckPlugin
+          streamdeck pack io.github.yowatanabe.github-streak.sdPlugin --output dist --no-update-check
+          test -f dist/io.github.yowatanabe.github-streak.streamDeckPlugin
           cd dist
-          shasum -a 256 com.local.github-streak.streamDeckPlugin > SHA256SUMS.txt
+          shasum -a 256 io.github.yowatanabe.github-streak.streamDeckPlugin > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
           name: streamdeck-plugin
@@ -75,4 +75,4 @@ jobs:
             echo "Release already exists; refusing to overwrite it."
             exit 1
           fi
-          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes com.local.github-streak.streamDeckPlugin SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes io.github.yowatanabe.github-streak.streamDeckPlugin SHA256SUMS.txt

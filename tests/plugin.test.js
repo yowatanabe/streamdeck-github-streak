@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {getStreak,image,createContributionRequest} = require('../com.local.github-streak.sdPlugin/bin/plugin.js');
+const {getStreak,image,createContributionRequest} = require('../io.github.yowatanabe.github-streak.sdPlugin/bin/plugin.js');
 const date='2026-12-09';
 const day=86400000;
 function mock(n,streak=3){

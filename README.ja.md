@@ -71,23 +71,27 @@ cd streamdeck-github-streak
 
 ### 3. プラグインの配置
 
-以降の手順はどちらの取得方法でも共通です。`com.local.github-streak.sdPlugin` があるフォルダでコマンドを実行してください。
+以降の手順はどちらの取得方法でも共通です。`io.github.yowatanabe.github-streak.sdPlugin` があるフォルダでコマンドを実行してください。
 
 Stream Deckアプリをメニューから完全に終了してください。ウィンドウを閉じるだけでは不十分です。
 
 ```bash
 mkdir -p "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins"
-cp -R com.local.github-streak.sdPlugin \
+cp -R io.github.yowatanabe.github-streak.sdPlugin \
   "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
 ```
 
 ### 4. Stream Deckを起動
 
-Stream Deckを起動し、アクション一覧の **GitHub Streak > Contribution Streak** または **GitHub Streak > Today's Contributions** を任意のボタンにドラッグ＆ドロップします。両方同時に利用できます。既存環境を更新する場合は、Stream Deckを完全終了してから配置コマンドを再実行してください。既存の連続日数アクションのIDは変更していません。
+Stream Deckを起動し、アクション一覧の **GitHub Streak > Contribution Streak** または **GitHub Streak > Today's Contributions** を任意のボタンにドラッグ＆ドロップします。両方同時に利用できます。既存環境を更新する場合は、Stream Deckを完全終了してから配置コマンドを再実行してください。新UUID版からのアップデートではアクションIDを維持します。
 
 ### 5. 更新間隔の設定
 
 配置したボタンを選択して更新間隔を指定します。初期値は60分です。ボタンを押すと即時更新します。
+
+### 開発版からの移行
+
+旧 `com.local.github-streak.sdPlugin` を使用している場合は、Stream Deckを完全終了し、Pluginsディレクトリから旧プラグインを削除して新プラグインを配置してください。再起動後、両アクションを再配置してください。初回正式リリース前のUUID変更により、旧ボタンや設定は自動移行されません。
 
 ## 実装と注意事項
 
@@ -107,7 +111,7 @@ Stream DeckのWebSocket APIと内蔵Node.js 24、GitHub CLI経由のGraphQL API�
 
 ## アンインストール
 
-Stream Deckを完全終了し、Pluginsディレクトリ内の `com.local.github-streak.sdPlugin` を削除してから再起動します。
+Stream Deckを完全終了し、Pluginsディレクトリ内の `io.github.yowatanabe.github-streak.sdPlugin` を削除してから再起動します。
 
 ## 開発・リリース
 
