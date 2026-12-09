@@ -1,0 +1,60 @@
+# GitHub Contribution Streak for Stream Deck
+
+[日本語](README.ja.md)
+
+A macOS Stream Deck plugin showing today's GitHub contribution status and consecutive contribution days.
+
+- Yellow: no contribution today.
+- Green: current streak, including today.
+- Gray ERR: API or authentication error.
+- Automatic refresh every 60 minutes by default; configurable to 5, 15, 30, 60, 120 or 360 minutes.
+- Press the key to refresh immediately.
+
+## Requirements
+
+- macOS 13 or later
+- Stream Deck 7.1 or later (button display and manual refresh confirmed on 7.6.1)
+- GitHub CLI authenticated on github.com
+
+## Installation
+
+Install GitHub CLI if needed:
+
+```bash
+brew install gh
+gh auth login
+gh auth status --hostname github.com
+```
+
+Clone this repository:
+
+```bash
+git clone https://github.com/yowatanabe/streamdeck-github-streak.git
+cd streamdeck-github-streak
+```
+
+Completely quit Stream Deck using its menu (closing the window is not enough). Copy the plugin directory:
+
+```bash
+mkdir -p "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins"
+cp -R com.local.github-streak.sdPlugin \
+  "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
+```
+
+Restart Stream Deck, then drag **GitHub Streak > Contribution Streak** onto a key. Select the key to change the refresh interval. Press the physical key for an immediate refresh.
+
+## Implementation and limitations
+
+Uses the Stream Deck WebSocket protocol, built-in Node.js 24 runtime and GitHub GraphQL API through GitHub CLI. No npm dependencies or stored token. Follows the active github.com CLI account. Uses Asia/Tokyo for today's date; GitHub's calendar aggregation may differ near midnight. Private contributions depend on access and GitHub eligibility/visibility rules. Contributions may take time to appear. Queries 180-day windows until a zero day or account creation, so streaks are not capped at one year. Refreshes on date change and detected sleep/wake.
+
+Button display and manual refresh have been confirmed on a physical Stream Deck; automatic refresh, midnight transition and the exact live streak count have not yet been independently verified.
+
+## Troubleshooting
+
+- Missing action: completely quit and restart Stream Deck; check plugin folder and version.
+- ERR: run `gh auth status --hostname github.com` and check network connectivity.
+- Logs: `~/Library/Logs/ElgatoStreamDeck/StreamDeck.log` (filename may vary by version).
+
+## Uninstall
+
+Quit Stream Deck, remove the installed `com.local.github-streak.sdPlugin` directory from the Plugins folder, then restart Stream Deck.
