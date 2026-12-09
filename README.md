@@ -100,3 +100,7 @@ Quit Stream Deck, remove the installed `io.github.yowatanabe.github-streak.sdPlu
 ## Development and releases
 
 Run `node --test tests/*.test.js` with Node.js 24. See [release process](docs/release.md) for automated packaging and publishing.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

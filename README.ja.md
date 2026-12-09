@@ -116,3 +116,7 @@ Stream Deckを完全終了し、Pluginsディレクトリ内の `io.github.yowat
 ## 開発・リリース
 
 Node.js 24で `node --test tests/*.test.js` を実行できます。自動パッケージ化とリリースについては [リリース手順](docs/release.md) を参照してください。
+
+## ライセンス
+
+本プロジェクトは [MIT License](LICENSE) のもとで公開されています。
