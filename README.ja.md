@@ -108,3 +108,7 @@ Stream DeckのWebSocket APIと内蔵Node.js 24、GitHub CLI経由のGraphQL API�
 ## アンインストール
 
 Stream Deckを完全終了し、Pluginsディレクトリ内の `com.local.github-streak.sdPlugin` を削除してから再起動します。
+
+## 開発・リリース
+
+Node.js 24で `node --test tests/*.test.js` を実行できます。自動パッケージ化とリリースについては [リリース手順](docs/release.md) を参照してください。

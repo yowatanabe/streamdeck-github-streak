@@ -92,3 +92,7 @@ Concurrent refreshes share calendar requests. Today's count does not depend on h
 ## Uninstall
 
 Quit Stream Deck, remove the installed `com.local.github-streak.sdPlugin` directory from the Plugins folder, then restart Stream Deck.
+
+## Development and releases
+
+Run `node --test tests/*.test.js` with Node.js 24. See [release process](docs/release.md) for automated packaging and publishing.
