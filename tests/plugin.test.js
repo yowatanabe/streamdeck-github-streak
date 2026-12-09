@@ -53,3 +53,14 @@ test('all button states use a black background',()=>{
    assert.match(svg(...args),/<rect[^>]*fill="#000000"/);
  }
 });
+
+test('approved icon design and centered typography',()=>{
+ assert.match(svg(0),/#e3b341/);
+ assert.match(svg(1282),/#ff5a36/);
+ for(const args of [[1],[1282],[0,true],[0,false,'today'],[11,false,'today'],[0,true,'today']]){
+  assert.match(svg(...args),/font-size="36"/);
+  assert.match(svg(...args),/font-size="19"/);
+  assert.match(svg(...args),/translate\(0 8\)/);
+  assert.match(svg(...args),/scale\(2\.5\)/);
+ }
+});

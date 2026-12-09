@@ -28,10 +28,12 @@ async function fetchWindow(from,to){
   const v=r.data.viewer;return {createdAt:v.createdAt,days:v.contributionsCollection.contributionCalendar.weeks.flatMap(w=>w.contributionDays)};
 }
 function image(streak,error=false,mode='streak'){
-  const color=error?'#8b949e':streak?'#56d364':'#e3b341';
-  const mark='<path fill="'+color+'" d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.23 1.84 1.23 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.76.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.93.43.37.82 1.1.82 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 24 12C24 5.37 18.63 0 12 0Z"/>';
+  const color=error?'#8b949e':streak?(mode==='today'?'#56d364':'#ff5a36'):'#e3b341';
+  const mark=mode==='today'?`<g fill="${color}">${[[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2],[2,2]].map(([x,y])=>`<rect x="${1+x*8}" y="${1+y*8}" width="6" height="6" rx="1" opacity="${(x+y)%3===0?0.45:1}"/>`).join('')}</g>`:`<path fill="${color}" fill-rule="evenodd" d="M13 1C14 7 21 10 21 16A9 9 0 0 1 3 16C3 12 5 9 8 6C7 11 10 12 11 9C12 7 13 4 13 1ZM12 13C10 16 8 17 8 19A4 4 0 0 0 16 19C16 17 14 15 12 13Z"/>`;
   const label=error?'ERR':String(streak);
-  const content=error||streak||mode==='today'?`<g transform="translate(52 10) scale(1.67)">${mark}</g><text x="72" y="101" fill="${color}" font-size="${label.length>3?36:48}" font-weight="bold" text-anchor="middle" font-family="Arial">${label}</text><text x="72" y="125" fill="${color}" font-size="19" text-anchor="middle" font-family="Arial">${error?'API':mode==='today'?'TODAY':'DAYS'}</text>`:`<g transform="translate(24 24) scale(4)">${mark}</g>`;
+  const transform=mode==='today'?'translate(43.25 0) scale(2.5)':'translate(42 0) scale(2.5)';
+  const fontSize=error?36:Math.min(36,Math.floor(216/label.length));
+  const content=error||streak||mode==='today'?`<g transform="translate(0 8)"><g transform="${transform}">${mark}</g><text x="72" y="101" fill="${color}" font-size="${fontSize}" font-weight="bold" text-anchor="middle" font-family="Arial">${label}</text><text x="72" y="125" fill="${color}" font-size="19" text-anchor="middle" font-family="Arial">${error?'API':mode==='today'?'TODAY':'DAYS'}</text></g>`:`<g transform="translate(24 24) scale(4)">${mark}</g>`;
   return 'data:image/svg+xml;base64,'+Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144"><rect width="144" height="144" rx="12" fill="#000000"/>${content}</svg>`).toString('base64');
 }
 // Share a calendar fetch between visible actions. Today's count does not

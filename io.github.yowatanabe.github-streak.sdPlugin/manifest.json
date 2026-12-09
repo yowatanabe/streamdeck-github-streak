@@ -9,7 +9,7 @@
   "CodePath": "bin/plugin.js",
   "Icon": "imgs/plugin",
   "Category": "GitHub Streak",
-  "CategoryIcon": "imgs/plugin",
+  "CategoryIcon": "imgs/category",
   "Software": {
     "MinimumVersion": "7.1"
   },
@@ -26,7 +26,7 @@
     {
       "UUID": "io.github.yowatanabe.github-streak.status",
       "Name": "Contribution Streak",
-      "Icon": "imgs/plugin",
+      "Icon": "imgs/flame",
       "Tooltip": "Press to refresh GitHub contributions",
       "PropertyInspectorPath": "ui/settings.html",
       "Controllers": [
@@ -34,7 +34,7 @@
       ],
       "States": [
         {
-          "Image": "imgs/plugin",
+          "Image": "imgs/flame-key",
           "ShowTitle": false
         }
       ]
@@ -42,7 +42,7 @@
     {
       "UUID": "io.github.yowatanabe.github-streak.today",
       "Name": "Today's Contributions",
-      "Icon": "imgs/plugin",
+      "Icon": "imgs/grass",
       "Tooltip": "Displays today's GitHub contribution count. Press to refresh.",
       "PropertyInspectorPath": "ui/settings.html",
       "Controllers": [
@@ -50,7 +50,7 @@
       ],
       "States": [
         {
-          "Image": "imgs/plugin",
+          "Image": "imgs/grass-key",
           "ShowTitle": false
         }
       ]

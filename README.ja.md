@@ -8,7 +8,7 @@ GitHubの本日のコントリビューション状況と連続コントリビ�
 
 | 本日未達成 | 本日達成 | 取得エラー |
 | :---: | :---: | :---: |
-| ![黄色のGitHubアイコン](docs/images/pending.svg) | ![緑色の連続日数：1282日](docs/images/achieved.svg) | ![グレーのERRアイコン](docs/images/error.svg) |
+| ![黄色の炎](docs/images/pending.svg) | ![赤橙色の連続日数：1282日](docs/images/achieved.svg) | ![グレーのERRアイコン](docs/images/error.svg) |
 | 本日のコントリビューションなし | 本日を含む連続日数 | APIまたは認証エラー |
 
 連続日数（1282日）は表示例です。
@@ -17,10 +17,12 @@ GitHubの本日のコントリビューション状況と連続コントリビ�
 
 | 本日未達成 | 本日達成 | 取得エラー |
 | :---: | :---: | :---: |
-| ![黄色：本日0件](docs/images/today-pending.svg) | ![緑色：本日10件](docs/images/today-achieved.svg) | ![グレーのERRアイコン](docs/images/error.svg) |
+| ![黄色：本日0件](docs/images/today-pending.svg) | ![緑色：本日11件](docs/images/today-achieved.svg) | ![グレーのERRアイコン](docs/images/today-error.svg) |
 | 本日0件 | 本日のコントリビューション数 | APIまたは認証エラー |
 
-10件は表示例です。
+11件は表示例です。
+
+本プロジェクトはGitHub・Elgatoの公式製品ではありません。
 
 ## 機能
 

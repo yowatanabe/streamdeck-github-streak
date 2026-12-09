@@ -8,7 +8,7 @@ A macOS Stream Deck plugin showing today's GitHub contribution status and consec
 
 | Pending | Achieved | Error |
 | :---: | :---: | :---: |
-| ![Yellow GitHub icon](docs/images/pending.svg) | ![Green streak: 1282 days](docs/images/achieved.svg) | ![Gray ERR API icon](docs/images/error.svg) |
+| ![Yellow flame](docs/images/pending.svg) | ![Red-orange streak: 1282 days](docs/images/achieved.svg) | ![Gray ERR API icon](docs/images/error.svg) |
 | No contribution today | Current streak, including today | API or authentication error |
 
 The displayed streak (1282 days) is an example.
@@ -17,10 +17,12 @@ The displayed streak (1282 days) is an example.
 
 | No contributions | Contributions made | Error |
 | :---: | :---: | :---: |
-| ![Yellow: 0 today](docs/images/today-pending.svg) | ![Green: 10 today](docs/images/today-achieved.svg) | ![Gray ERR API icon](docs/images/error.svg) |
+| ![Yellow: 0 today](docs/images/today-pending.svg) | ![Green: 11 today](docs/images/today-achieved.svg) | ![Gray ERR API icon](docs/images/today-error.svg) |
 | 0 contributions today | Number of contributions today | API or authentication error |
 
-The displayed count (10) is an example.
+The displayed count (11) is an example.
+
+Independent project; not affiliated with GitHub or Elgato.
 
 ## Features
 
