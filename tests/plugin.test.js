@@ -47,3 +47,9 @@ test('today images and existing streak images',()=>{
  assert.match(svg(0,true,'today'),/>ERR<\/text>/);assert.match(svg(0,true,'today'),/#8b949e/);
  assert.match(svg(1282),/>DAYS<\/text>/);assert.doesNotMatch(svg(0),/<text/);
 });
+
+test('all button states use a black background',()=>{
+ for(const args of [[0],[1282],[0,true],[0,false,'today'],[11,false,'today'],[0,true,'today']]){
+   assert.match(svg(...args),/<rect[^>]*fill="#000000"/);
+ }
+});
