@@ -4,7 +4,7 @@
 
 A macOS Stream Deck plugin showing today's GitHub contribution status and consecutive contribution days.
 
-## Button states
+## Contribution Streak
 
 | Pending | Achieved | Error |
 | :---: | :---: | :---: |
@@ -12,6 +12,15 @@ A macOS Stream Deck plugin showing today's GitHub contribution status and consec
 | No contribution today | Current streak, including today | API or authentication error |
 
 The displayed streak (1282 days) is an example.
+
+## Today's Contributions
+
+| No contributions | Contributions made | Error |
+| :---: | :---: | :---: |
+| ![Yellow: 0 today](docs/images/today-pending.svg) | ![Green: 10 today](docs/images/today-achieved.svg) | ![Gray ERR API icon](docs/images/error.svg) |
+| 0 contributions today | Number of contributions today | API or authentication error |
+
+The displayed count (10) is an example.
 
 ## Features
 
@@ -66,13 +75,13 @@ cp -R com.local.github-streak.sdPlugin \
   "$HOME/Library/Application Support/com.elgato.StreamDeck/Plugins/"
 ```
 
-Restart Stream Deck, then drag **GitHub Streak > Contribution Streak** onto a key. Select the key to change the refresh interval. Press the physical key for an immediate refresh.
+Restart Stream Deck, then drag **GitHub Streak > Contribution Streak** or **GitHub Streak > Today's Contributions** onto a key. Both actions can be used simultaneously. Select each key to change its refresh interval. Press a key for an immediate refresh. To update an existing installation, completely quit Stream Deck and repeat the copy command; existing streak keys keep their action ID.
 
 ## Implementation and limitations
 
 Uses the Stream Deck WebSocket protocol, built-in Node.js 24 runtime and GitHub GraphQL API through GitHub CLI. No npm dependencies or stored token. Follows the active github.com CLI account. Uses Asia/Tokyo for today's date; GitHub's calendar aggregation may differ near midnight. Private contributions depend on access and GitHub eligibility/visibility rules. Contributions may take time to appear. Queries 180-day windows until a zero day or account creation, so streaks are not capped at one year. Refreshes on date change and detected sleep/wake.
 
-Button display and manual refresh have been confirmed on a physical Stream Deck; automatic refresh, midnight transition and the exact live streak count have not yet been independently verified.
+Concurrent refreshes share calendar requests. Today's count does not depend on historical streak requests. The original streak action's display and manual refresh were confirmed on a physical Stream Deck; the updated two-action version, automatic refresh, midnight transition and exact live counts still require device verification.
 
 ## Troubleshooting
 
