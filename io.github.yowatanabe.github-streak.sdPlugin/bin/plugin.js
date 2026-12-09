@@ -87,7 +87,7 @@ function main(){
      const value=await (action.mode==='today'?batch.request.count():batch.request.streak());
      result=image(value,false,action.mode);
    }catch(e){
-     console.error('GitHub refresh failed:',e.message);
+     console.error('GitHub refresh failed. Check GitHub CLI authentication and network connectivity.');
      result=image(0,true,action.mode);
    }finally{
      batch.pending--;
@@ -113,7 +113,7 @@ function main(){
      case 'willDisappear':clearInterval(actions.get(m.context)?.timer);actions.delete(m.context);break;
      case 'keyUp':refresh(m.context);break;
    }
- }catch(e){console.error(e.message);}});
+ }catch(e){console.error('Failed to process Stream Deck message.');}});
  let last=Date.now(),lastDate=today();
  setInterval(()=>{const now=Date.now(),d=today();if(now-last>90000||d!==lastDate)for(const context of actions.keys())refresh(context);last=now;lastDate=d;},30000);
  ws.addEventListener('close',()=>process.exit(0));ws.addEventListener('error',()=>process.exit(1));

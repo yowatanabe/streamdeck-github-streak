@@ -15,6 +15,6 @@ git push origin v1.0.0
 
 The workflow runs tests, verifies the tag/manifest match, validates and packages the plugin using the official Elgato CLI on macOS, then creates a GitHub Release with the installer and SHA256 checksum. A failed check prevents publication. Existing releases are not overwritten.
 
-Ordinary pushes to main and pull requests run only the tests on Ubuntu. To validate and build an installer without publishing a release, open Actions > CI and release > Run workflow and select the desired branch. Tag pushes run tests, packaging and release publication. Manual runs never publish a release. The CLI is currently installed at latest; validation rules or CLI changes may require maintenance. The release job uses the built-in GITHUB_TOKEN; no separate secret is necessary.
+Ordinary pushes to main and pull requests run only the tests on Ubuntu. To validate and build an installer without publishing a release, open Actions > CI and release > Run workflow and select the desired branch. Tag pushes run tests, packaging and release publication. Manual runs never publish a release. The Elgato CLI is pinned to version 1.10.6 and GitHub Actions are pinned to full commit SHAs. Review and test updates before changing these pins. Transitive npm dependencies and runner images are not fully locked. The release job uses the built-in GITHUB_TOKEN; no separate secret is necessary.
 
 The repository's visibility does not change. Marketplace submission is separate.
