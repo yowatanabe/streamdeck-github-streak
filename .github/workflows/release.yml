@@ -22,6 +22,7 @@ jobs:
       - run: node --check io.github.yowatanabe.github-streak.sdPlugin/bin/plugin.js
       - run: node --test tests/*.test.js
   package:
+    if: github.ref_type == 'tag' || github.event_name == 'workflow_dispatch'
     needs: test
     runs-on: macos-latest
     steps:
@@ -51,7 +52,7 @@ jobs:
           path: dist/
           if-no-files-found: error
   release:
-    if: github.ref_type == 'tag'
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     needs: package
     runs-on: ubuntu-latest
     permissions:
